@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katmai Computing — Quantum infrastructure for the United States</title>
+<meta name="description" content="Katmai builds the control layer for American quantum computers — pulse-level orchestration, cryo-aware scheduling, and a sovereign cloud, engineered onshore from the fridge up.">
+<meta property="og:title" content="Katmai Computing">
+<meta property="og:description" content="Quantum infrastructure for the United States. Join the waitlist.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.katmaicomputing.com">
+<meta name="theme-color" content="#EFF2F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0F14'/%3E%3Cpath d='M7 23 L16 8 L25 23' fill='none' stroke='%2374D7E8' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='23' r='1.8' fill='%23C2401F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFF2F0;
+  --ice:#E5EBE8;
+  --ink:#10151D;
+  --mut:#525C66;
+  --line:rgba(16,21,29,.14);
+  --line-soft:rgba(16,21,29,.08);
+  --glacier:#1C49E3;
+  --hazard:#C2401F;
+  --inst:#0A0F14;
+  --inst-line:rgba(233,238,242,.14);
+  --inst-ink:#E9EEF2;
+  --inst-mut:rgba(233,238,242,.55);
+  --cyan:#74D7E8;
+  --serif:'Fraunces',serif;
+  --sans:'Hanken Grotesk',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--glacier);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--glacier);outline-offset:3px}
+img,canvas{display:block}
+
+body::before{
+  content:"";position:fixed;top:0;bottom:0;left:clamp(16px,4vw,56px);
+  width:1px;background:var(--line-soft);z-index:1;pointer-events:none;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,6vw,80px)}
+
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:14px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--hazard);flex:none}
+.eyebrow b{font-weight:500;color:var(--ink)}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(239,242,240,0);transition:background .35s,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{background:rgba(239,242,240,.86);backdrop-filter:blur(12px);border-color:var(--line-soft)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.mark{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.22em}
+.mark svg{flex:none}
+.nav-links{display:flex;align-items:center;gap:34px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--mut)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);border:1px solid var(--ink);
+  padding:13px 22px;border-radius:2px;cursor:pointer;
+  transition:background .25s,border-color .25s,transform .15s;
+}
+.btn:hover{background:var(--glacier);border-color:var(--glacier)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:transparent;color:var(--glacier);border-color:var(--glacier)}
+.btn.sm{padding:10px 16px}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#fieldc{position:absolute;inset:0;width:100%;height:100%}
+.hero-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(239,242,240,.45) 0%,rgba(239,242,240,0) 22%,rgba(239,242,240,0) 62%,var(--paper) 97%)}
+.hero-veil{position:absolute;left:0;top:24%;width:min(880px,92%);height:56%;pointer-events:none;
+  background:radial-gradient(ellipse at 28% 50%,rgba(239,242,240,.94) 0%,rgba(239,242,240,.66) 48%,rgba(239,242,240,0) 78%)}
+.hero-in{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:90px}
+.hero-h{
+  font-family:var(--serif);font-weight:340;
+  font-size:clamp(46px,8.2vw,108px);
+  line-height:1.02;letter-spacing:-.015em;
+  margin:30px 0 34px;max-width:13ch;
+}
+.hero-h em{font-style:italic;font-weight:400;border-bottom:1px solid var(--hazard);padding-bottom:.04em}
+.hl{display:block;overflow:hidden}
+.hl>span{display:block;transform:translateY(112%);animation:rise 1s cubic-bezier(.19,1,.22,1) forwards}
+.hl:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{to{transform:translateY(0)}}
+.hero-sub{max-width:52ch;color:var(--mut);font-size:18px;margin-bottom:40px}
+.hero-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.creds{display:flex;gap:12px;flex-wrap:wrap;margin-top:54px}
+.cred{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--mut);
+  border:1px solid var(--line);border-radius:2px;padding:9px 14px;display:flex;gap:9px;align-items:center;
+}
+.cred i{font-style:normal;color:var(--ink);font-weight:500}
+.field-status{
+  position:absolute;right:clamp(20px,6vw,80px);bottom:34px;z-index:2;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--mut);
+  display:flex;align-items:center;gap:9px;
+}
+.field-status .dot{width:6px;height:6px;border-radius:50%;background:var(--hazard);animation:blink 1.4s infinite}
+.field-status.locked .dot{background:var(--glacier);animation:none}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+section{padding:clamp(84px,11vw,150px) 0;position:relative}
+.transect{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(34px,5vw,58px);flex-wrap:wrap}
+.transect .co{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.1em;color:var(--glacier)}
+.transect .pl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.transect::before{content:"";width:10px;height:10px;border:1px solid var(--glacier);border-radius:50%;align-self:center;flex:none}
+h2{
+  font-family:var(--serif);font-weight:380;font-size:clamp(34px,4.6vw,58px);
+  line-height:1.08;letter-spacing:-.012em;max-width:18ch;
+}
+.lede{color:var(--mut);max-width:58ch;font-size:18px;margin-top:22px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,72px);align-items:start}
+
+.inst{
+  margin-top:clamp(40px,5vw,64px);
+  background:var(--inst);color:var(--inst-ink);
+  border:1px solid var(--inst);border-radius:4px;
+  box-shadow:0 1px 0 rgba(16,21,29,.18),0 26px 70px -34px rgba(16,21,29,.5);
+  overflow:hidden;
+}
+.inst-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:15px 22px;border-bottom:1px solid var(--inst-line);
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--inst-mut);
+}
+.inst-head .live{display:flex;align-items:center;gap:8px}
+.inst-head .live .dot{width:6px;height:6px;border-radius:50%;background:var(--hazard);animation:blink 1.4s infinite}
+.inst-body{padding:22px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-bottom:16px}
+.ctrl .grp{display:flex;align-items:center;gap:10px;flex:1;min-width:210px}
+.ctrl .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--inst-mut);white-space:nowrap}
+.ctrl .val{font-family:var(--mono);font-size:12px;color:var(--inst-ink);min-width:52px}
+.ibtn{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;color:var(--inst-ink);border:1px solid var(--inst-line);
+  border-radius:2px;padding:9px 14px;cursor:pointer;transition:border-color .2s,color .2s;
+}
+.ibtn:hover{border-color:var(--cyan);color:var(--cyan)}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;flex:1;height:18px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--inst-line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:var(--cyan);border-radius:1px;margin-top:-5px}
+input[type=range]::-moz-range-track{height:2px;background:var(--inst-line)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--cyan);border:none;border-radius:1px}
+.reads{
+  display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:18px;
+  font-family:var(--mono);font-size:12px;color:var(--inst-mut);
+}
+.reads b{color:var(--inst-ink);font-weight:500}
+.scopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.scope .cap{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--inst-mut);margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.scope .box{position:relative;border:1px solid var(--inst-line);border-radius:3px;overflow:hidden}
+.scope .box canvas{position:absolute;inset:0;width:100%;height:100%}
+#s-blw{aspect-ratio:1/1}
+#s-fidw{height:128px}
+#s-spw{height:150px}
+.rcol{display:flex;flex-direction:column;gap:16px}
+.inst-foot{
+  padding:13px 22px;border-top:1px solid var(--inst-line);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11.5px;color:var(--inst-mut);letter-spacing:.04em;
+}
+
+.ledger{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.lrow{
+  display:grid;grid-template-columns:88px minmax(0,5fr) minmax(0,6fr) 150px;
+  gap:26px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);
+  transition:background .25s;
+}
+.lrow:hover{background:var(--ice)}
+.lrow .idx{font-family:var(--mono);font-size:12px;color:var(--mut);letter-spacing:.08em}
+.lrow .nm{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-weight:420;letter-spacing:-.01em}
+.lrow .ds{color:var(--mut);font-size:15.5px;line-height:1.6}
+.lrow .sp{font-family:var(--mono);font-size:12px;color:var(--glacier);text-align:right;letter-spacing:.06em}
+
+.mission{background:var(--ice);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.mission h2{max-width:14ch}
+.mission .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(26px,4vw,56px);margin-top:34px;color:var(--mut);font-size:16.5px}
+.aside{
+  margin-top:clamp(44px,5vw,64px);border-left:2px solid var(--hazard);
+  padding:6px 0 6px clamp(20px,3vw,34px);max-width:760px;
+}
+.aside .d{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--hazard);margin-bottom:12px}
+.aside p{font-family:var(--serif);font-size:clamp(20px,2.4vw,27px);line-height:1.42;font-weight:380}
+.aside em{font-style:italic;color:var(--glacier)}
+
+.wl .split2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(30px,5vw,72px);align-items:end}
+.wl-form{display:flex;gap:0;border-bottom:1px solid var(--ink);max-width:560px}
+.wl-form input{
+  flex:1;background:transparent;border:none;padding:16px 4px;font-size:16px;
+  font-family:var(--mono);letter-spacing:.02em;min-width:0;
+}
+.wl-form input::placeholder{color:var(--mut)}
+.wl-form input:focus-visible{outline:none}
+.wl-form .btn{border-radius:2px 2px 0 0;flex:none}
+.wl-note{font-family:var(--mono);font-size:11.5px;color:var(--mut);margin-top:14px;letter-spacing:.04em}
+.wl-err{font-family:var(--mono);font-size:12px;color:var(--hazard);margin-top:10px;min-height:18px}
+.wl-done{font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;padding:16px 0}
+.wl-done .tick{color:var(--glacier)}
+
+footer{border-top:1px solid var(--line);padding:54px 0 64px}
+.f-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px;align-items:start}
+.f-tag{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--mut);margin-top:14px;max-width:26ch}
+.f-links{display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--mut)}
+.f-links a:hover{color:var(--ink)}
+.f-meta{font-family:var(--mono);font-size:11.5px;color:var(--mut);line-height:2;letter-spacing:.04em}
+.f-meta b{color:var(--ink);font-weight:500}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.19,1,.22,1),transform .9s cubic-bezier(.19,1,.22,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:880px){
+  .nav-links span.lk{display:none}
+  .split,.wl .split2{grid-template-columns:1fr}
+  .lrow{grid-template-columns:1fr;gap:8px;padding:26px 0}
+  .lrow .sp{text-align:left}
+  .hero-h{max-width:none}
+  .field-status{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hl>span{animation:none;transform:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .field-status .dot,.inst-head .live .dot{animation:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top" aria-label="Katmai Computing — home">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#10151D"/><path d="M7 23 L16 8 L25 23" fill="none" stroke="#74D7E8" stroke-width="1.6"/><circle cx="16" cy="23" r="1.8" fill="#C2401F"/></svg>
+      KATMAI
+    </a>
+    <div class="nav-links">
+      <span class="lk"><a href="#physics">Physics</a></span>
+      <span class="lk"><a href="#platform">Platform</a></span>
+      <span class="lk"><a href="#mission">Mission</a></span>
+      <a class="btn sm" href="#waitlist">Join waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="fieldc" aria-hidden="true"></canvas>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow">58.27°N · 155.16°W — <b>Quantum survey, est. 2026</b></p>
+    <h1 class="hero-h">
+      <span class="hl"><span>Quantum infrastructure</span></span>
+      <span class="hl"><span>for the <em>United States.</em></span></span>
+    </h1>
+    <p class="hero-sub">Katmai builds the control layer for American quantum computers — pulse-level orchestration, cryo-aware scheduling, and a sovereign cloud, engineered onshore from the fridge up.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#waitlist">Join the waitlist</a>
+      <a class="btn ghost" href="#physics">See the physics ↓</a>
+    </div>
+    <div class="creds">
+      <span class="cred">Incubated · <i>Harvard Innovation Labs</i></span>
+      <span class="cred">Completed · <i>MIT I-Corps Spark</i></span>
+    </div>
+  </div>
+  <div class="field-status" id="fstat" aria-hidden="true"><span class="dot"></span><span id="fstat-t">B₀ ramping…</span></div>
+</header>
+
+<main>
+<section id="physics">
+  <div class="wrap">
+    <div class="transect rv"><span class="co">42.36°N</span><span class="pl">Cambridge, MA — the lab</span></div>
+    <div class="split">
+      <h2 class="rv">Spin is the primitive.</h2>
+      <p class="lede rv">Every qubit we will ever ship — superconducting, ion, neutral atom — is a two-level system obeying the same equations as a proton in a magnetic field. Below is that physics, running live: the spin-½ ensemble of ordinary water at room temperature, integrated five hundred times a second. Tip it. Watch it ring. This is the substrate our infrastructure is built to command.</p>
+    </div>
+
+    <div class="inst rv" id="inst">
+      <div class="inst-head">
+        <span>Instrument 01 — Bloch console · ¹H in H₂O · 298 K</span>
+        <span class="live"><span class="dot"></span>LIVE</span>
+      </div>
+      <div class="inst-body">
+        <div class="ctrl">
+          <div class="grp">
+            <span class="lab">B₀ field</span>
+            <input type="range" id="s-b0" min="1" max="23.5" step="0.1" value="9.4" aria-label="B0 field strength in tesla">
+            <span class="val" id="s-b0v">9.4 T</span>
+          </div>
+          <div class="grp">
+            <span class="lab">Shim · T₂*</span>
+            <input type="range" id="s-t2" min="0.05" max="1.2" step="0.05" value="0.3" aria-label="T2 star in seconds">
+            <span class="val" id="s-t2v">0.30 s</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="ibtn" id="s-p90">90° pulse</button>
+            <button class="ibtn" id="s-p180">180° pulse</button>
+            <button class="ibtn" id="s-rst">Reset</button>
+          </div>
+        </div>
+        <div class="reads">
+          <span>ν₀ <b id="s-m1">400.2 MHz</b></span>
+          <span>spin excess <b id="s-m2">32 / million</b></span>
+          <span>linewidth <b id="s-m3">1.1 Hz</b></span>
+          <span id="s-mz">Mz <b>1.00</b> · Mxy <b>0.00</b></span>
+        </div>
+        <div class="scopes">
+          <div class="scope">
+            <div class="cap"><span>Net magnetization — rotating frame</span></div>
+            <div class="box" id="s-blw"><canvas id="s-bl" aria-label="Bloch sphere showing the net magnetization vector"></canvas></div>
+          </div>
+          <div class="rcol">
+            <div class="scope">
+              <div class="cap"><span>Free induction decay</span><span>2.5 s window</span></div>
+              <div class="box" id="s-fidw"><canvas id="s-fid" aria-label="Free induction decay detector trace"></canvas></div>
+            </div>
+            <div class="scope">
+              <div class="cap"><span>¹H spectrum</span><span id="s-st">pulse to acquire</span></div>
+              <div class="box" id="s-spw"><canvas id="s-sp" aria-label="Proton spectrum near 4.7 parts per million"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="inst-foot">
+        <span>Bloch equations · carrier 4.67 ppm · T₁ = 3.0 s · real time</span>
+        <span id="s-fps"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="platform">
+  <div class="wrap">
+    <div class="transect rv"><span class="co">37.44°N</span><span class="pl">Palo Alto, CA — the stack</span></div>
+    <div class="split">
+      <h2 class="rv">From pulse to platform.</h2>
+      <p class="lede rv">Quantum hardware is arriving faster than the software that can be trusted to run it. Katmai is the missing layer — four systems, named for the ground we're named for.</p>
+    </div>
+    <div class="ledger rv">
+      <div class="lrow">
+        <span class="idx">K-01</span>
+        <span class="nm">Novarupta</span>
+        <span class="ds">Pulse-level control plane. Deterministic compilation from gate IR down to nanosecond microwave schedules, with calibration in the loop.</span>
+        <span class="sp">IR → ns</span>
+      </div>
+      <div class="lrow">
+        <span class="idx">K-02</span>
+        <span class="nm">Fumarole</span>
+        <span class="ds">Cryo-aware scheduling. The fridge is the datacenter: workloads placed against thermal budgets, wiring, and readout contention.</span>
+        <span class="sp">15 mK native</span>
+      </div>
+      <div class="lrow">
+        <span class="idx">K-03</span>
+        <span class="nm">Tephra</span>
+        <span class="ds">Error-correction fabric. Real-time syndrome decoding built for logical qubits and long-running programs, not hero benchmarks.</span>
+        <span class="sp">logical-first</span>
+      </div>
+      <div class="lrow">
+        <span class="idx">K-04</span>
+        <span class="nm">Caldera</span>
+        <span class="ds">Sovereign quantum cloud. U.S.-resident control infrastructure on an allied supply chain, designed for compliance from day one.</span>
+        <span class="sp">US-resident</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mission" class="mission">
+  <div class="wrap">
+    <div class="transect rv"><span class="co">38.90°N</span><span class="pl">Washington, DC — the mission</span></div>
+    <h2 class="rv">Compute is territory.</h2>
+    <div class="cols rv">
+      <p>The last computing transition was won on American ground — fabs, networks, clouds — and the dividends compounded for fifty years. The quantum transition will reward the same thing: not the best paper, but the best <span style="color:var(--ink)">infrastructure</span>, owned and operated where it can be trusted.</p>
+      <p>Katmai is built onshore by design. Control hardware, orchestration software, and cloud operations engineered in the United States, with allies — so that when quantum advantage arrives, the ground it arrives on is ours.</p>
+    </div>
+    <div class="aside rv">
+      <div class="d">June 6, 1912 — Novarupta, Alaska</div>
+      <p>The largest eruption of the twentieth century remade sixty square miles in sixty hours. Phase transitions are not gradual. <em>Quantum advantage will arrive the same way</em> — and the United States should own the ground when it does.</p>
+    </div>
+  </div>
+</section>
+
+<section id="waitlist" class="wl">
+  <div class="wrap">
+    <div class="transect rv"><span class="co">——.——°N</span><span class="pl">Your coordinates — the queue</span></div>
+    <div class="split2">
+      <h2 class="rv">Reserve a place on the survey.</h2>
+      <div class="rv">
+        <!-- Waitlist wiring: paste a Formspree / Buttondown endpoint into ENDPOINT in the script below. Until then, submissions confirm locally only. -->
+        <div id="wl-wrap">
+          <form class="wl-form" id="wl-form" novalidate>
+            <label for="wl-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+            <input type="email" id="wl-email" placeholder="name@institution.gov" autocomplete="email" inputmode="email">
+            <button class="btn" type="submit">Join the waitlist</button>
+          </form>
+          <p class="wl-err" id="wl-err" role="alert"></p>
+        </div>
+        <p class="wl-note">Early access opens to researchers, agencies, and partners first. Coordinates only when there's ground to show.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <div>
+      <a class="mark" href="#top" aria-label="Katmai Computing — home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#10151D"/><path d="M7 23 L16 8 L25 23" fill="none" stroke="#74D7E8" stroke-width="1.6"/><circle cx="16" cy="23" r="1.8" fill="#C2401F"/></svg>
+        KATMAI
+      </a>
+      <p class="f-tag">Quantum infrastructure for the United States.</p>
+    </div>
+    <div class="f-links">
+      <a href="#physics">Physics</a>
+      <a href="#platform">Platform</a>
+      <a href="#mission">Mission</a>
+      <a href="#waitlist">Join the waitlist</a>
+    </div>
+    <div class="f-meta">
+      Incubated at <b>Harvard Innovation Labs</b><br>
+      Completed <b>MIT I-Corps Spark</b><br>
+      © 2026 Katmai Computing · Built in the United States<br>
+      58.27°N · 155.16°W
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var qs=function(s){return document.querySelector(s)};
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var nav=qs('#nav');
+var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>32)};
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+/* ---------- Hero spin field ---------- */
+(function(){
+  var c=qs('#fieldc');if(!c)return;
+  var x=c.getContext('2d');
+  var hero=qs('.hero');
+  var W=0,H=0,dpr=1,spins=[],t0=0,visible=true,P=0;
+  var INK='16,21,29',BLUE='28,73,227',RED='194,64,31';
+  var fstat=qs('#fstat'),fstatT=qs('#fstat-t');
+  var mx=-9999,my=-9999;
+
+  function build(){
+    var r=hero.getBoundingClientRect();
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;
+    c.width=W*dpr;c.height=H*dpr;
+    x.setTransform(dpr,0,0,dpr,0,0);
+    spins=[];
+    var gap=W<700?44:34;
+    for(var gy=gap;gy<H-10;gy+=gap){
+      for(var gx=gap*0.7;gx<W-10;gx+=gap){
+        spins.push({
+          x:gx+(Math.random()-0.5)*8,
+          y:gy+(Math.random()-0.5)*8,
+          ph:Math.random()*6.2832,
+          dr:(Math.random()<0.5?-1:1)*(0.4+Math.random()*1.3),
+          exc:Math.random()<0.10,
+          kick:0
+        });
+      }
+    }
+  }
+  build();
+  var rto;window.addEventListener('resize',function(){clearTimeout(rto);rto=setTimeout(build,200)});
+
+  hero.addEventListener('pointermove',function(e){
+    var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+  });
+  hero.addEventListener('pointerleave',function(){mx=-9999;my=-9999});
+
+  var vio=new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:0});
+  vio.observe(hero);
+
+  var last=0,locked=false;
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(!visible)return;
+    if(!t0)t0=t;
+    var dt=Math.min((t-last)/1000,0.05)||0.016;last=t;
+    var ts=t/1000;
+    P=reduced?1:Math.min(1,(t-t0)/2400);
+    P=P*P*(3-2*P);
+    if(P>=1&&!locked){locked=true;fstat.classList.add('locked');fstatT.textContent='B₀ locked · 9.4 T';}
+    x.clearRect(0,0,W,H);
+    x.lineWidth=1.2;x.lineCap='round';
+    var kx=0.011,ky=-0.005,OM=1.5;
+    for(var i=0;i<spins.length;i++){
+      var s=spins[i];
+      s.ph+=s.dr*dt*(1-P*0.7);
+      var dx=s.x-mx,dy=s.y-my;
+      var d2=dx*dx+dy*dy;
+      if(d2<12100){var k=1-Math.sqrt(d2)/110;if(k>s.kick)s.kick=k;}
+      s.kick*=Math.exp(-dt/0.6);
+      var w=s.exc?1:0.22;
+      var target=OM*ts+kx*s.x+ky*s.y;
+      var diff=Math.atan2(Math.sin(target-s.ph),Math.cos(target-s.ph));
+      var ang=s.ph+diff*P*w;
+      var L=(s.exc?6.5:4.6)*(0.85+0.45*s.kick+0.3*P*w);
+      var a=(s.exc?0.16+0.4*P:0.10)+0.5*s.kick;
+      var col=s.exc?BLUE:INK;
+      if(s.kick>0.22)col=RED;
+      x.strokeStyle='rgba('+col+','+a.toFixed(3)+')';
+      var ca=Math.cos(ang)*L,sa=Math.sin(ang)*L;
+      x.beginPath();x.moveTo(s.x-ca,s.y-sa);x.lineTo(s.x+ca,s.y+sa);x.stroke();
+      if(s.exc&&P>0.5){
+        x.fillStyle='rgba('+col+','+(a*0.9).toFixed(3)+')';
+        x.beginPath();x.arc(s.x+ca,s.y+sa,1.4,0,6.2832);x.fill();
+      }
+    }
+  }
+  if(reduced){P=1;fstat.classList.add('locked');fstatT.textContent='B₀ locked · 9.4 T';}
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- Instrument 01 — Bloch console ---------- */
+(function(){
+  var blC=qs('#s-bl'),fiC=qs('#s-fid'),spC=qs('#s-sp');
+  if(!blC)return;
+  var bx=blC.getContext('2d'),fx=fiC.getContext('2d'),sx=spC.getContext('2d');
+  var INKD='#E9EEF2',MUTD='rgba(233,238,242,0.55)',GRD='rgba(233,238,242,0.18)';
+  var CYAN='#74D7E8',RED='#E2563A';
+  var MONO='"JetBrains Mono",monospace';
+  function rgba(h,a){return 'rgba('+parseInt(h.slice(1,3),16)+','+parseInt(h.slice(3,5),16)+','+parseInt(h.slice(5,7),16)+','+a+')'}
+
+  var B0=9.4,T2s=0.3;
+  var T1=3.0,GAM=42.577,CARR=4.67,PHI=4.74,SPAN=0.08,SR=200,NACQ=512,NS=0.018;
+  var Mx=0,My=0,Mz=1;
+  var RING=1250,ringS=new Float32Array(RING),ringP=new Uint8Array(RING),rHead=0;
+  var acqR=new Float32Array(NACQ),acqI=new Float32Array(NACQ),acqN=0,acquiring=false,tAcq=0;
+  var SPW=240,spec=new Float32Array(SPW),specOn=false;
+  var TRL=110,trail=[];
+  var lastT=0,acc=0,pulseT=-9,frames=0,fpsT=0,specTick=0,visible=false,fired=false;
+  var dims={bl:[0,0],fid:[0,0],sp:[0,0]};
+
+  function f0(){return GAM*B0}
+  function df(){return 0.03*f0()}
+  function amp(){return (B0/9.4)*(B0/9.4)}
+  function g(){return (Math.random()+Math.random()+Math.random()-1.5)*0.82}
+
+  function fit(cv,key){
+    var r=cv.parentNode.getBoundingClientRect();
+    var d=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.max(10,r.width*d);cv.height=Math.max(10,r.height*d);
+    cv.getContext('2d').setTransform(d,0,0,d,0,0);
+    dims[key]=[r.width,r.height];
+  }
+  function fitAll(){fit(blC,'bl');fit(fiC,'fid');fit(spC,'sp')}
+  fitAll();
+  new ResizeObserver(fitAll).observe(qs('#inst'));
+
+  function cards(){
+    qs('#s-m1').textContent=f0().toFixed(1)+' MHz';
+    qs('#s-m2').textContent=(3.429*B0).toFixed(1)+' / million';
+    qs('#s-m3').textContent=(1/(Math.PI*T2s)).toFixed(1)+' Hz';
+  }
+  function clearSpec(msg){spec.fill(0);specOn=false;qs('#s-st').textContent=msg}
+
+  function pulse(a){
+    var ca=Math.cos(a),sa=Math.sin(a);
+    var my=My*ca+Mz*sa;Mz=-My*sa+Mz*ca;My=my;
+    pulseT=performance.now()/1000;
+    acqR.fill(0);acqI.fill(0);acqN=0;tAcq=0;acquiring=true;specOn=true;
+    qs('#s-st').textContent='acquiring';
+    ringP[rHead]=1;
+  }
+  qs('#s-p90').addEventListener('click',function(){pulse(Math.PI/2)});
+  qs('#s-p180').addEventListener('click',function(){pulse(Math.PI)});
+  qs('#s-rst').addEventListener('click',function(){Mx=0;My=0;Mz=1;acquiring=false;clearSpec('pulse to acquire')});
+  qs('#s-b0').addEventListener('input',function(e){B0=parseFloat(e.target.value);qs('#s-b0v').textContent=B0.toFixed(1)+' T';cards();clearSpec('pulse to acquire')});
+  qs('#s-t2').addEventListener('input',function(e){T2s=parseFloat(e.target.value);qs('#s-t2v').textContent=T2s.toFixed(2)+' s';cards()});
+
+  function computeSpec(){
+    if(acqN<16)return;
+    var dtS=1/SR;
+    for(var px=0;px<SPW;px++){
+      var ppm=PHI-px/(SPW-1)*SPAN;
+      var f=(ppm-CARR)*f0();
+      var w=2*Math.PI*f*dtS,cw=Math.cos(w),sw=Math.sin(w);
+      var c=1,s=0,re=0,im=0;
+      for(var k=0;k<acqN;k++){
+        var xr=acqR[k],xi=acqI[k];
+        re+=xr*c+xi*s;im+=xi*c-xr*s;
+        var c2=c*cw-s*sw;s=c*sw+s*cw;c=c2;
+      }
+      spec[px]=Math.sqrt(re*re+im*im);
+    }
+  }
+  function step(dt){
+    var th=2*Math.PI*df()*dt,ct=Math.cos(th),st=Math.sin(th);
+    var E2=Math.exp(-dt/T2s),E1=Math.exp(-dt/T1);
+    var mx=(Mx*ct-My*st)*E2,my=(Mx*st+My*ct)*E2;
+    Mx=mx;My=my;Mz=1+(Mz-1)*E1;
+    var A=amp(),dR=Mx*A+g()*NS,dI=My*A+g()*NS;
+    rHead=(rHead+1)%RING;ringS[rHead]=dR;ringP[rHead]=0;
+    if(acquiring){
+      tAcq+=dt;
+      if(tAcq>=1/SR){
+        tAcq-=1/SR;acqR[acqN]=dR;acqI[acqN]=dI;acqN++;
+        if(acqN>=NACQ){acquiring=false;computeSpec();qs('#s-st').textContent='magnitude mode';}
+      }
+    }
+  }
+  function drawBloch(){
+    var w=dims.bl[0],h=dims.bl[1];if(w<10)return;
+    var cxp=w/2,cyp=h/2,R=Math.min(w,h)*0.36;
+    var A=0.5,E=0.38,cA=Math.cos(A),sA=Math.sin(A),cE=Math.cos(E),sE=Math.sin(E);
+    function p3(px,py,pz){return [cxp+R*(px*cA-py*sA),cyp-R*pz*cE+R*sE*(px*sA+py*cA)]}
+    bx.clearRect(0,0,w,h);
+    bx.lineWidth=1;bx.strokeStyle=GRD;
+    bx.beginPath();bx.arc(cxp,cyp,R,0,6.2832);bx.stroke();
+    bx.setLineDash([3,4]);bx.beginPath();
+    for(var k=0;k<=64;k++){var a=k/64*6.2832,pp=p3(Math.cos(a),Math.sin(a),0);if(k===0)bx.moveTo(pp[0],pp[1]);else bx.lineTo(pp[0],pp[1]);}
+    bx.stroke();bx.setLineDash([]);
+    var zt=p3(0,0,1.32),zb=p3(0,0,-1.05);
+    bx.strokeStyle=MUTD;bx.beginPath();bx.moveTo(zb[0],zb[1]);bx.lineTo(zt[0],zt[1]);bx.stroke();
+    bx.beginPath();bx.moveTo(zt[0],zt[1]);bx.lineTo(zt[0]-4,zt[1]+8);bx.lineTo(zt[0]+4,zt[1]+8);bx.closePath();bx.fillStyle=MUTD;bx.fill();
+    bx.font='12px '+MONO;bx.fillStyle=MUTD;bx.fillText('B0',zt[0]+8,zt[1]+4);
+    var now=performance.now()/1000;
+    if(now-pulseT<0.28){
+      var xt=p3(1.25,0,0);
+      bx.strokeStyle=RED;bx.lineWidth=2;
+      bx.beginPath();bx.moveTo(cxp,cyp);bx.lineTo(xt[0],xt[1]);bx.stroke();
+      bx.fillStyle=RED;bx.font='12px '+MONO;bx.fillText('B1',xt[0]+4,xt[1]);
+      bx.strokeStyle=rgba(RED,0.5*(1-(now-pulseT)/0.28));
+      bx.beginPath();bx.arc(cxp,cyp,R*1.08,0,6.2832);bx.stroke();
+    }
+    trail.push([Mx,My,Mz]);if(trail.length>TRL)trail.shift();
+    bx.lineWidth=1.4;
+    for(var q=1;q<trail.length;q++){
+      var al=q/trail.length;
+      var p0=p3(trail[q-1][0],trail[q-1][1],trail[q-1][2]),p1=p3(trail[q][0],trail[q][1],trail[q][2]);
+      bx.strokeStyle=rgba(CYAN,0.35*al);
+      bx.beginPath();bx.moveTo(p0[0],p0[1]);bx.lineTo(p1[0],p1[1]);bx.stroke();
+    }
+    var pxy=p3(Mx,My,0),pm=p3(Mx,My,Mz);
+    bx.strokeStyle=rgba(INKD,0.45);bx.lineWidth=1.2;
+    bx.beginPath();bx.moveTo(cxp,cyp);bx.lineTo(pxy[0],pxy[1]);bx.stroke();
+    bx.setLineDash([2,3]);bx.strokeStyle=GRD;
+    bx.beginPath();bx.moveTo(pxy[0],pxy[1]);bx.lineTo(pm[0],pm[1]);bx.stroke();bx.setLineDash([]);
+    bx.strokeStyle=CYAN;bx.lineWidth=2.4;
+    bx.beginPath();bx.moveTo(cxp,cyp);bx.lineTo(pm[0],pm[1]);bx.stroke();
+    bx.fillStyle=CYAN;bx.beginPath();bx.arc(pm[0],pm[1],3.4,0,6.2832);bx.fill();
+    qs('#s-mz').innerHTML='Mz <b>'+Mz.toFixed(2)+'</b> · Mxy <b>'+Math.sqrt(Mx*Mx+My*My).toFixed(2)+'</b>';
+  }
+  function drawFid(){
+    var w=dims.fid[0],h=dims.fid[1];if(w<10)return;
+    fx.clearRect(0,0,w,h);
+    var mid=h/2,sc=(h/2.5)/Math.max(amp()*1.1,0.02);
+    fx.strokeStyle=GRD;fx.lineWidth=1;
+    fx.beginPath();fx.moveTo(0,mid);fx.lineTo(w,mid);fx.stroke();
+    fx.strokeStyle=CYAN;fx.lineWidth=1.4;fx.beginPath();
+    for(var k=0;k<RING;k+=2){
+      var idx=(rHead+1+k)%RING;
+      var y=mid-ringS[idx]*sc;
+      if(y<3)y=3;if(y>h-3)y=h-3;
+      var xp=k/(RING-1)*w;
+      if(k===0)fx.moveTo(xp,y);else fx.lineTo(xp,y);
+    }
+    fx.stroke();
+    fx.fillStyle=RED;
+    for(var q=0;q<RING;q++){if(ringP[(rHead+1+q)%RING]){fx.fillRect(q/(RING-1)*w-1,4,2,h-8)}}
+  }
+  function drawSpec(){
+    var w=dims.sp[0],h=dims.sp[1];if(w<10)return;
+    sx.clearRect(0,0,w,h);
+    var bot=h-22;
+    sx.strokeStyle=GRD;sx.lineWidth=1;
+    sx.beginPath();sx.moveTo(0,bot);sx.lineTo(w,bot);sx.stroke();
+    sx.font='11px '+MONO;sx.fillStyle=MUTD;
+    for(var t=0;t<5;t++){
+      var ppm=(PHI-t*0.02).toFixed(2),xp=t/4*(w-40)+20;
+      sx.fillText(ppm,xp-12,h-7);
+      sx.beginPath();sx.moveTo(xp,bot);sx.lineTo(xp,bot+3);sx.stroke();
+    }
+    if(!specOn)return;
+    var mxv=0;for(var k=0;k<SPW;k++)if(spec[k]>mxv)mxv=spec[k];
+    if(mxv<=0)return;
+    sx.strokeStyle=CYAN;sx.lineWidth=1.6;sx.beginPath();
+    var pkx=0,pkv=0;
+    for(var q=0;q<SPW;q++){
+      var x2=20+q/(SPW-1)*(w-40),y2=bot-spec[q]/mxv*(bot-26);
+      if(q===0)sx.moveTo(x2,y2);else sx.lineTo(x2,y2);
+      if(spec[q]>pkv){pkv=spec[q];pkx=x2}
+    }
+    sx.stroke();
+    sx.fillStyle=INKD;sx.font='12px '+MONO;
+    sx.fillText('H2O · 4.70 ppm',Math.min(Math.max(pkx-44,6),w-110),18);
+  }
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(!visible)return;
+    var ts=t/1000;
+    if(!lastT)lastT=ts;
+    var el=ts-lastT;lastT=ts;
+    if(el>0.05)el=0.05;
+    acc+=el;
+    var n=0;
+    while(acc>=0.002&&n<40){step(0.002);acc-=0.002;n++}
+    if(acquiring){specTick++;if(specTick%8===0)computeSpec()}
+    drawBloch();drawFid();drawSpec();
+    frames++;
+    if(t-fpsT>500){qs('#s-fps').textContent=Math.round(frames*1000/(t-fpsT))+' fps';frames=0;fpsT=t}
+  }
+  var sio=new IntersectionObserver(function(es){
+    visible=es[0].isIntersecting;
+    if(visible){lastT=0;if(!fired){fired=true;if(!reduced)setTimeout(function(){pulse(Math.PI/2)},800)}}
+  },{threshold:0.2});
+  sio.observe(qs('#inst'));
+  cards();
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- Waitlist ---------- */
+(function(){
+  var ENDPOINT='';
+  var form=qs('#wl-form');if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var input=qs('#wl-email'),err=qs('#wl-err');
+    var v=input.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){err.textContent='Enter a valid email.';input.focus();return}
+    err.textContent='';
+    if(ENDPOINT){
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:v})}).catch(function(){});
+    }
+    qs('#wl-wrap').innerHTML='<p class="wl-done"><span class="tick">●</span>Confirmed — you\'re on the list. We reply from the field.</p>';
+  });
+})();
+})();
+</script>
+</body>
+</html>
